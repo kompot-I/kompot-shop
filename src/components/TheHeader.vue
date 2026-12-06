@@ -1,4 +1,5 @@
 <script setup>
+import { ref, onMounted, onBeforeUnmount } from "vue";
 import FilterChips from "./FilterChips.vue";
 import SearchIcon from "./icons/SearchIcon.vue";
 import CartIcon from "./icons/CartIcon.vue";
@@ -11,6 +12,27 @@ const emit = defineEmits(["open-cart"]);
 const search = defineModel("search", { default: "" });
 const sort = defineModel("sort", { default: "default" });
 const condition = defineModel("condition", { default: "all" });
+
+// На телефоне у поля поиска нет кнопки «скрыть клавиатуру»: пока фокус в поле,
+// клавиатура остаётся открытой (в Telegram тоже). Поэтому фокус снимаем сами:
+//  • по клавише «Найти» / Enter;
+//  • по касанию в любом месте вне поля поиска, в том числе когда начинаешь
+//    листать каталог.
+const searchWrap = ref(null);
+const searchInput = ref(null);
+
+function closeKeyboard() {
+  searchInput.value?.blur();
+}
+
+function closeKeyboardOnOutsideTap(event) {
+  if (searchWrap.value?.contains(event.target)) return;
+  // Если поиск и так не в фокусе, blur() ничего не делает: чужие поля не страдают.
+  searchInput.value?.blur();
+}
+
+onMounted(() => document.addEventListener("pointerdown", closeKeyboardOnOutsideTap));
+onBeforeUnmount(() => document.removeEventListener("pointerdown", closeKeyboardOnOutsideTap));
 </script>
 
 <template>
@@ -21,9 +43,17 @@ const condition = defineModel("condition", { default: "all" });
         KOMPOT LEGO
       </div>
 
-      <div class="search-wrap">
+      <div ref="searchWrap" class="search-wrap">
         <SearchIcon class="search-icon" />
-        <input v-model="search" type="text" placeholder="Найти минифигурку или серию…" />
+        <input
+          ref="searchInput"
+          v-model="search"
+          type="text"
+          inputmode="search"
+          enterkeyhint="search"
+          placeholder="Найти минифигурку или серию…"
+          @keydown.enter="closeKeyboard"
+        />
       </div>
 
       <select v-model="sort" class="sort-select">

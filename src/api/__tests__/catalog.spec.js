@@ -2,7 +2,7 @@
 // (DOM тут не нужен: тест читает файлы с диска, а в окружении jsdom
 // глобальный URL подменён и `fs` его не принимает.)
 import { describe, it, expect } from "vitest";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { CONDITIONS } from "../../constants/conditions";
 
 // Проверяет сам файл каталога public/products.json — чтобы опечатка при
@@ -12,6 +12,12 @@ import { CONDITIONS } from "../../constants/conditions";
 
 const PUBLIC_DIR = new URL("../../../public/", import.meta.url);
 const CONDITION_VALUES = CONDITIONS.map((c) => c.value);
+
+// Фото на 2–3 МБ на слабом интернете грузятся десятки секунд. Для карточки
+// хватает ~800 px и ~100–300 КБ, поэтому всё тяжелее 500 КБ тест не пропускает.
+const MAX_IMAGE_BYTES = 500 * 1024;
+const formatSize = (bytes) =>
+  bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} МБ` : `${Math.round(bytes / 1024)} КБ`;
 
 function readCatalog() {
   const raw = readFileSync(new URL("products.json", PUBLIC_DIR), "utf8");
@@ -73,6 +79,14 @@ function problemsOf(product, index) {
       fail(`image пишите без «/» в начале: "images/..." (сейчас: "${image}")`);
     } else if (!imageExistsExactly(image)) {
       fail(`файл "${image}" не найден в public/ (проверьте имя и регистр букв)`);
+    } else {
+      const size = statSync(new URL(image, PUBLIC_DIR)).size;
+      if (size > MAX_IMAGE_BYTES) {
+        fail(
+          `файл "${image}" весит ${formatSize(size)}, допустимо до ${formatSize(MAX_IMAGE_BYTES)}: ` +
+            "уменьшите фото (см. PRODUCTS.md, раздел «Фотографии»)",
+        );
+      }
     }
   }
 

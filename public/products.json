@@ -9,7 +9,7 @@
       "currency": "RUB",
       "quantity": 3,
       "condition": "new",
-      "image": "images/sw-75456.png"
+      "image": "images/sw-75456.webp"
     },
     {
       "id": "sh-76340",
@@ -20,7 +20,7 @@
       "currency": "RUB",
       "quantity": 3,
       "condition": "new",
-      "image": "images/sh-76340.png"
+      "image": "images/sh-76340.webp"
     },
     {
       "id": "ct-60510",
@@ -31,7 +31,7 @@
       "currency": "RUB",
       "quantity": 3,
       "condition": "new",
-      "image": "images/ct-60510.png"
+      "image": "images/ct-60510.webp"
     }
   ]
 }
