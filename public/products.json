@@ -32,6 +32,61 @@
       "quantity": 3,
       "condition": "new",
       "image": "images/ct-60510.webp"
+    },
+    {
+      "id": "s-40484",
+      "name": "Santa's Front Yard",
+      "category": "Seasonal",
+      "description": "Праздничный двор Санты",
+      "price": 1890,
+      "currency": "RUB",
+      "quantity": 1,
+      "condition": "new",
+      "image": "images/s-40484.webp"
+    },
+    {
+      "id": "s-40564",
+      "name": "Winter Elves Scene",
+      "category": "Seasonal",
+      "description": "Зимняя сцена с Эльфами",
+      "price": 1790,
+      "currency": "RUB",
+      "quantity": 1,
+      "condition": "new",
+      "image": "images/s-40564.webp"
+    },
+    {
+      "id": "pb-30687",
+      "name": "Bluey Tea Party",
+      "category": "Polybags",
+      "description": "Чайная вечеринка Блуи",
+      "price": 699,
+      "currency": "RUB",
+      "quantity": 4,
+      "condition": "new",
+      "image": "images/pb-30687.webp"
+    },
+    {
+      "id": "pb-30707",
+      "name": "Venom Museum Robbery",
+      "category": "Super Heroes",
+      "description": "Веном: ограбление музея",
+      "price": 699,
+      "currency": "RUB",
+      "quantity": 4,
+      "condition": "new",
+      "image": "images/pb-30707.webp"
+    },
+    {
+      "id": "pb-30660",
+      "name": "Zoey's Dream Jet Pack Booster",
+      "category": "Dreamzzz",
+      "description": "Реактивный ранец из сна Зои",
+      "price": 649,
+      "currency": "RUB",
+      "quantity": 1,
+      "condition": "new",
+      "image": "images/pb-30660.webp"
     }
   ]
 }
